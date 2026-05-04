@@ -442,6 +442,42 @@ Supabase Authentication의 `Site URL`과 `Redirect URLs`에 Vercel 주소를 추
 
 `.env.local`에 `YOUTUBE_API_KEY`가 있는지 확인하세요. 그리고 Google Cloud Console에서 `YouTube Data API v3`가 사용 설정되어 있는지 확인하세요.
 
+### 카드 썸네일이 저장되지 않아요
+
+이번 버전부터 유튜브 채널 썸네일을 카드에 표시할 수 있습니다.
+
+이미 예전에 Supabase 테이블을 만든 상태라면 아래 SQL도 한 번 실행해 주세요.
+
+```sql
+alter table public.influencers
+add column if not exists thumbnail_url text;
+```
+
+프로젝트 안에는 같은 내용을 담은 파일도 있습니다.
+
+```text
+supabase/add-thumbnail-url.sql
+```
+
+이미 저장된 채널은 한 번 더 같은 키워드로 검색하면 썸네일과 최신 정보가 다시 채워집니다.
+
+### 하트 즐겨찾기 버튼이 저장되지 않아요
+
+카드 오른쪽 위 하트 버튼은 `is_favorite` 컬럼을 사용합니다.
+
+기존 Supabase DB를 쓰고 있다면 아래 SQL도 실행해 주세요.
+
+```sql
+alter table public.influencers
+add column if not exists is_favorite boolean not null default false;
+```
+
+프로젝트 안 파일:
+
+```text
+supabase/add-is-favorite.sql
+```
+
 ### 자동 발굴 결과가 적거나 없어요
 
 YouTube API 검색 결과에 따라 달라질 수 있습니다. 더 구체적인 키워드를 등록해 보세요. 예를 들어 `뷰티`보다 `20대 뷰티 리뷰`가 더 좋은 결과를 줄 수 있습니다.

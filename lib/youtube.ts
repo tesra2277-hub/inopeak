@@ -19,6 +19,11 @@ type ChannelItem = {
     title?: string;
     description?: string;
     customUrl?: string;
+    thumbnails?: {
+      high?: { url?: string };
+      medium?: { url?: string };
+      default?: { url?: string };
+    };
   };
   statistics?: {
     subscriberCount?: string;
@@ -35,6 +40,7 @@ export type YoutubeCandidate = {
   platform: string;
   handle: string | null;
   channel_name: string;
+  thumbnail_url: string | null;
   profile_url: string;
   subscriber_count: number;
   avg_video_views: number;
@@ -140,6 +146,11 @@ export async function searchYoutubeCandidates({
       platform: "YouTube",
       handle: channel.snippet?.customUrl ?? null,
       channel_name: channel.snippet?.title ?? "이름 없는 채널",
+      thumbnail_url:
+        channel.snippet?.thumbnails?.high?.url ??
+        channel.snippet?.thumbnails?.medium?.url ??
+        channel.snippet?.thumbnails?.default?.url ??
+        null,
       profile_url: `https://www.youtube.com/channel/${channel.id}`,
       subscriber_count: subscriberCount,
       avg_video_views: avgVideoViews,

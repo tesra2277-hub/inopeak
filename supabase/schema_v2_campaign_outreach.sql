@@ -43,6 +43,8 @@ create table public.influencers (
   platform text not null default 'YouTube',
   handle text,
   channel_name text not null,
+  thumbnail_url text,
+  is_favorite boolean not null default false,
   profile_url text not null,
   subscriber_count integer not null default 0 check (subscriber_count >= 0),
   avg_video_views integer not null default 0 check (avg_video_views >= 0),

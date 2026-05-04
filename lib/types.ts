@@ -25,6 +25,8 @@ export type Influencer = {
   platform: string;
   handle: string | null;
   channel_name: string;
+  thumbnail_url: string | null;
+  is_favorite: boolean | null;
   profile_url: string;
   subscriber_count: number;
   avg_video_views: number;
